@@ -12,6 +12,7 @@
 services:
   demo:
   wms:
+  
     # only offer WMS 1.1.1
     versions: ['1.1.1', '1.3.0']
     # supported SRS for this WMS
@@ -62,7 +63,10 @@ layers:
   - name: Hillshade
     title: Hillshade
     sources: [hillshade_cache]
-
+  
+  - name: caop
+    title: Caop DGT
+    sources: [caop]
 
   - name: SRTM
     title: SRTM 30m
@@ -110,6 +114,17 @@ caches:
       filename: /cache_data/hillshade.mbtiles
 
 sources:
+
+  caop:
+    type: wms
+    wms_opts:
+      featureinfo: true
+      version: 1.3.0
+    req:
+      url: https://www.idesp.sp.gov.br/geoimage/idesp_raster/wms
+      layers: ORTOFOTOS_SP_2023_2024
+      transparent: true
+
   hillshade_wms:
     coverage:
 
